@@ -1,3 +1,4 @@
+import { PodioLink } from "./Reading";
 import { LV, STREAK_MILES, levelMoves } from "../lib/plan";
 import { timeLabel } from "../lib/dates";
 import { identityLine, intention } from "../lib/stats";
@@ -13,7 +14,7 @@ function StrengthRing({ value }) {
   );
 }
 
-export default function Progress({ s, habit, onEditHabit, onReminders }) {
+export default function Progress({ s, habit, onEditHabit, onReminders, podio, dk }) {
   const lvl = s.lv, L = LV[lvl], N = LV[lvl + 1];
   const mA = levelMoves("A", lvl), mB = levelMoves("B", lvl);
   const lvTxt = N ? `${s.total - L.at} of ${N.at - L.at} sessions to Level ${lvl + 2} · ${N.n}` : "Top level reached. Keep the streak going, and try a 5th round for an extra push.";
@@ -72,6 +73,8 @@ export default function Progress({ s, habit, onEditHabit, onReminders }) {
         <p className="note" style={{ padding: 0 }}>Reminders are a calendar file with a {timeLabel(habit.time)} alert on each workout day. Open it on your phone to add them.</p>
       </div>
 
+      <PodioLink podio={podio} dk={dk} />
+
       <div className="card">
         <h3>At your level</h3>
         <ul className="rx">
@@ -105,7 +108,7 @@ export default function Progress({ s, habit, onEditHabit, onReminders }) {
           <div className="law"><strong>Stop if it hurts</strong><p>Out of breath is fine. Sharp pain, chest pain or dizziness means stop and rest.</p></div>
         </div>
       </div>
-      <p className="note">If you have heart, blood-pressure or joint problems, check with a doctor before starting. Your progress is saved on this device only.</p>
+      <p className="note">If you have heart, blood-pressure or joint problems, check with a doctor before starting. {podio.link ? "Your progress is saved on this device. Podio gets only your plan and the days you worked out." : "Your progress is saved on this device only."}</p>
     </section>
   );
 }

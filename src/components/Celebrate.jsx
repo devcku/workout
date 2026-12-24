@@ -5,7 +5,7 @@ import { RM } from "../lib/figures";
 const COLORS = ["#ff5a36", "#ffd23f", "#1e4bff", "#0d8a4f", "#ff9ec7"];
 
 /** Immediate reward right after logging: what gets rewarded gets repeated. */
-export default function Celebrate({ data, habit, onClose }) {
+export default function Celebrate({ data, habit, onClose, readNext }) {
   const btn = useRef(null);
   useEffect(() => {
     btn.current?.focus({ preventScroll: true });
@@ -30,6 +30,7 @@ export default function Celebrate({ data, habit, onClose }) {
         {data.lvUp !== null && <p><b>{LV[data.lvUp].n}</b>: more rounds, shorter rests, tougher moves. You earned it.</p>}
         <p>+1 vote for <b>"I'm someone who {habit.identity}."</b></p>
         <p className="mute">{data.total} {data.total === 1 ? "session" : "sessions"} total{data.strength !== null ? ` · habit strength ${data.strength}%` : ""}</p>
+        {readNext && <p><b>Now read.</b> Open Podio from your Home Screen while you cool down.</p>}
         <button ref={btn} onClick={onClose}>Nice</button>
       </div>
     </div>

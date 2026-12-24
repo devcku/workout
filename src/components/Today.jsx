@@ -1,5 +1,6 @@
 import Figure from "./Figure";
 import DayCell from "./DayCell";
+import { ReadingCard } from "./Reading";
 import { DOW, add, dowIdx, key, longDate, nice, timeLabel } from "../lib/dates";
 import { LONG_NAME, LV, NAME, SHORT_WALK, firstFig, minutesFor } from "../lib/plan";
 import { identityLine, intention, isActive } from "../lib/stats";
@@ -13,7 +14,7 @@ function Flame() {
   );
 }
 
-export default function Today({ s, t, planFor, done, habit, onStart, onLog, onOpenDay, go }) {
+export default function Today({ s, t, planFor, done, habit, onStart, onLog, onOpenDay, go, reading }) {
   const lvl = s.lv, L = LV[lvl], N = LV[lvl + 1];
   const p = planFor(t), k = key(t), isDone = done.has(k);
   const at = timeLabel(habit.time);
@@ -91,6 +92,8 @@ export default function Today({ s, t, planFor, done, habit, onStart, onLog, onOp
         {(todayActive || (!p && s.next)) && <p className="cue"><span aria-hidden="true">⚑</span> {intention(habit)}</p>}
         {nextLine && <p className="tnext">{nextLine}</p>}
       </div>
+
+      <ReadingCard reading={reading} dk={k} workoutDone={isDone} />
 
       <div className="card">
         <div className="wkhead">

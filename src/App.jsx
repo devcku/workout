@@ -7,6 +7,8 @@ import DaySheet from "./components/DaySheet";
 import Player from "./components/Player";
 import Onboarding from "./components/Onboarding";
 import Celebrate from "./components/Celebrate";
+import { usePodio } from "./lib/usePodio";
+import { readingOn } from "./lib/podio";
 import { useStore, readTab, writeTab } from "./lib/store";
 import { computeStats, isActive, makePlan } from "./lib/stats";
 import { LV, SHORT_WALK, STREAK_MILES, buildSteps, minutesFor } from "./lib/plan";
@@ -42,6 +44,7 @@ export default function App() {
   const startKey = habit?.start || dk;
   const planFor = useMemo(() => makePlan(st.week, st.ov, startKey), [st.week, st.ov, startKey]);
   const s = useMemo(() => computeStats(planFor, done, startKey, t), [planFor, done, startKey, t]);
+  const podio = usePodio({ habit, week: st.week, ov: st.ov, done, current: s.cur });
   const lvl = s.lv, L = LV[lvl];
   const tp = planFor(t);
 
@@ -116,11 +119,11 @@ export default function App() {
         </header>
         <main ref={mainRef}>
           {tab === "today" && (
-            <Today s={s} t={t} planFor={planFor} done={done} habit={habit} onStart={start} onLog={log} onOpenDay={setSheet} go={setTab} />
+            <Today s={s} t={t} planFor={planFor} done={done} habit={habit} onStart={start} onLog={log} onOpenDay={setSheet} go={setTab} reading={podio.reading} />
           )}
           {tab === "calendar" && <Calendar t={t} startKey={startKey} planFor={planFor} done={done} onLog={log} onOpenDay={setSheet} />}
           {tab === "workouts" && <Workouts lw={lw} setLw={setLw} lr={lr} setLr={setLr} lvl={lvl} todayPlan={tp} onStart={start} />}
-          {tab === "progress" && <Progress s={s} habit={habit} onEditHabit={() => setEditing(true)} onReminders={() => reminders()} />}
+          {tab === "progress" && <Progress s={s} habit={habit} onEditHabit={() => setEditing(true)} onReminders={() => reminders()} podio={podio} dk={dk} />}
         </main>
         <nav aria-label="Main">
           {Object.entries(TABS).map(([id, label]) => (
@@ -158,7 +161,7 @@ export default function App() {
           onClose={() => setPlayer(null)}
         />
       )}
-      {cele && <Celebrate data={cele} habit={habit} onClose={closeCele} />}
+      {cele && <Celebrate data={cele} habit={habit} onClose={closeCele} readNext={!!podio.reading && !readingOn(podio.reading, dk).chapters} />}
     </>
   );
 }

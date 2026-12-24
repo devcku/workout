@@ -255,3 +255,14 @@ nav button[aria-current=page] svg{stroke-width:2.6}
 @keyframes inNext{from{transform:translateX(40px);opacity:0}}
 @keyframes inPrev{from{transform:translateX(-40px);opacity:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* reading, from Podio */
+.read{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center}
+.read p{margin:4px 0 0;font-size:14px;color:var(--mute)}
+.read p b{color:var(--ink)}
+.read .mark{width:52px;height:52px;border-radius:16px;background:var(--soft);color:var(--hot);display:grid;place-items:center;font-size:24px;font-weight:700}
+.read .mark svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.read.isdone .mark{background:var(--ok);color:#fff}
+.habit .err{color:var(--hot);font-size:14px;font-weight:700;margin-top:6px}
+.habit .err:empty{display:none}
+.habit .acts button:disabled{opacity:.5}
