@@ -57,7 +57,7 @@ export function usePodio({ habit, week, ov, done, current }) {
   /** Resolves to an error to show, or null once linked. */
   const connect = useCallback(async (text) => {
     const to = parseLink(text);
-    if (!to) return "That isn't a Podio link. In Podio, open Daily reading and tap Link Sweat plan.";
+    if (!to) return "That isn't a Podio link. In Podio, open Settings and tap Link next to Sweat plan.";
     try {
       const reading = await exchange(to, JSON.parse(mine));
       setState({ link: to, reading });

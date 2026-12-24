@@ -46,7 +46,7 @@ export function PodioLink({ podio, dk }) {
       <h3>{link ? "Reading and workouts together" : "Add your reading habit"}</h3>
       {!link && (
         <form onSubmit={submit}>
-          <p>In Podio, open Daily reading, tap Link Sweat plan and copy the link. Paste it here once.</p>
+          <p>In Podio, open Settings, tap Link next to Sweat plan and copy the link. Paste it here once.</p>
           <label className="free">
             <span>Podio link</span>
             <input value={text} onChange={(e) => setText(e.target.value)} placeholder="https://" autoComplete="off" autoCapitalize="off" spellCheck="false" aria-describedby="podioError" />

@@ -1,6 +1,6 @@
 // Reading progress from Podio. Two apps on a Home Screen can't see each other's
 // storage, so both leave a small summary at Podio's address, under a random
-// link made in Podio (Daily reading, Link Sweat plan) and pasted in here once.
+// link made in Podio (Settings, Sweat plan) and pasted in here once.
 import { add, dowIdx, fromKey, key } from "./dates.js";
 
 /** The link in its plain form, or null if it isn't one. */
